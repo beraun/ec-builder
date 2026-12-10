@@ -1,0 +1,7 @@
+node_modules/
+.bun-cache/
+dist/
+*.tsbuildinfo
+constructor.db
+adjuntos/
+*.tsbuildinfo.*

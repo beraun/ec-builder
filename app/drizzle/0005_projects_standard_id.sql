@@ -1,0 +1,1 @@
+ALTER TABLE projects ADD COLUMN standard_id TEXT NOT NULL DEFAULT 'ec1836';

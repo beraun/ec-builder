@@ -1,0 +1,1 @@
+{"description":"Herramienta para construir expedientes de evidencias alineados a los estándares de competencia del CONOCER (EC1830, EC1835, EC1836 y EC1848) y exportarlos en PDF.","entry":"client/dist/index.html","managedCronJobs":[],"name":"Constructor de expedientes","platformVersion":33,"runtime":"typescript","slug":"constructor-de-expedientes"}

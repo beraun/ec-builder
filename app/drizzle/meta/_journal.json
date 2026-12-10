@@ -1,0 +1,90 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0002_progress_tables_replace_entries",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0003_multiproyecto_projects_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0004_settings_table_for_theme_preference",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0005_projects_standard_id",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0006_attachments_table_for_editor_images",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0007_guide_progress_table",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0008_guide_progress_enrichment_fields",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0009_check_progress_table_for_verification_checklists",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1796679937285,
+      "tag": "0010_projects_color_identity",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1796681599064,
+      "tag": "0011_style_profiles_table_and_project_profile_assignment",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1796682089707,
+      "tag": "0012_char_history_for_integrity_and_recovery",
+      "breakpoints": true
+    }
+  ]
+}

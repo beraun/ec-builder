@@ -1,0 +1,22 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    // Esta configuración verifica el CLIENTE. Las fuentes del servidor
+    // entran al programa solo por los tipos que el cliente importa de
+    // ellas; sus cuerpos se verifican con la configuración del
+    // servidor y el SDK real de la plataforma (typecheck:server), así
+    // que aquí se relaja noImplicitAny para no exigir los tipos
+    // internos de la base de datos de la plataforma.
+    "noImplicitAny": false,
+    "lib": ["ES2022", "DOM"],
+    "jsx": "react-jsx",
+    "types": ["bun-types", "react", "react-dom"],
+    "rootDir": "..",
+    "tsBuildInfoFile": "./.tsbuildinfo.client",
+    "paths": {
+      "@space/server/*": ["../server/src/*"],
+      "@space/privileged": ["../server/.generated/privileged.contract"]
+    }
+  },
+  "include": ["src/**/*", "../server/src/**/*"]
+}

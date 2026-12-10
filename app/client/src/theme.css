@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Cousine:wght@400;700&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+/* Identidad visual de la herramienta: tipografías (Inter Display
+   en títulos, Inter en lectura, Cousine en etiquetas/códigos) y
+   lenguaje de componentes (módulos, reglas, motivo inclinado,
+   folio). Lo único que cambia entre temas es la PALETA, vía
+   [data-theme]:
+   - «azul» (defecto): azules limpios sobre fondo blanco.
+   - «morado»: morados sobre fondo negro.
+   Los estados NO se comunican solo con color: cada estado lleva su
+   etiqueta de texto y su intensidad dentro de la gama del tema.
+   --on-fill: color del texto sobre rellenos de acento/estado. */
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --font-display: "Inter Display", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Cousine", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ——— Tema «Azul con blanco» (por defecto) ——— */
+:root,
+[data-theme="azul"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-alt: #eaf1fc;
+  --text: #16283f;
+  --dim: #4a6076;
+  --border: #c3d4ea;
+  --principal: #0a2e6e;
+  --accent: #1663d9;
+  --on-accent: #ffffff;
+  --accent-soft: #eaf1fc;
+  --on-fill: #ffffff;
+  /* Columna del usuario frente a la superficie informativa de
+     referencia: se distinguen por estructura y etiqueta. */
+  --mine: #1663d9;
+  --mine-soft: #dce9fa;
+  --ref: #0a2e6e;
+  --ref-soft: #eaf1fc;
+  /* AHV dentro de la página «Conocimientos y AHV»: gama cálida,
+     distinta de la de los conocimientos y de los productos, para
+     que la tarjeta de actitudes se note al hojear la página. */
+  --ahv: #0e7a6d;
+  --ahv-soft: #e0f2ee;
+  /* Desempeños: gama verde azulado propia, distinta de los
+     productos y del glosario. Un desempeño no es un documento: lo
+     observa el evaluador, y su color lo marca en el tablero y en
+     su guía de observación, siempre con su etiqueta e icono.
+     Nada de rojos: no es una advertencia. */
+  --perf: #0a6e8a;
+  --perf-soft: #e0eff4;
+  /* Estados: intensidad dentro de la gama del tema. */
+  --ok: #1663d9;
+  --na: #8496b3;
+  --icon-chip: #eaf1fc;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-alt);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+/* ——— Tema «Morado con negro» ——— */
+[data-theme="morado"] {
+  color-scheme: dark;
+  --bg: #0b0b10;
+  --surface: #15151d;
+  --surface-alt: #1e1b2a;
+  --text: #f1edfa;
+  --dim: #b3a8cc;
+  --border: #37304d;
+  --principal: #d9cff7;
+  --accent: #9d7bff;
+  --on-accent: #17122b;
+  --accent-soft: #241d3d;
+  --on-fill: #17122b;
+  --mine: #9d7bff;
+  --mine-soft: #2a2145;
+  --ref: #d9cff7;
+  --ref-soft: #1e1b2a;
+  --ahv: #eec27a;
+  --ahv-soft: #2b2113;
+  --perf: #5ec8b8;
+  --perf-soft: #14332d;
+  --ok: #9d7bff;
+  --na: #7e7398;
+  /* Los iconos oficiales son oscuros: en este tema van sobre pastilla
+     clara (la superficie informativa) para conservarlos
+     intactos y legibles. */
+  --icon-chip: #eceef8;
+}
+
+/* ——— Identidad de color por proyecto (solo interfaz) ———
+   Cada proyecto trae una clave de paleta persistida (campo color) y el
+   marcado la expone como [data-proj]. --proj es el acento (banda y
+   borde) y --proj-soft el fondo suave de su encabezado. La distinción
+   nunca depende solo del color: nombre, estándar y avance siguen
+   legibles como texto. El PDF no usa estos tintes. */
+[data-proj] {
+  --proj: var(--accent);
+  --proj-soft: var(--accent-soft);
+}
+:root [data-proj="indigo"] { --proj: #1663d9; --proj-soft: #dce9fa; }
+:root [data-proj="teal"] { --proj: #0e7a6d; --proj-soft: #e0f2ee; }
+:root [data-proj="ambar"] { --proj: #96690a; --proj-soft: #f7ecd3; }
+:root [data-proj="ciruela"] { --proj: #8a2f68; --proj-soft: #f6e0ee; }
+:root [data-proj="oliva"] { --proj: #4d7c0f; --proj-soft: #e6efd2; }
+:root [data-proj="terracota"] { --proj: #b04a21; --proj-soft: #f7e0d2; }
+[data-theme="azul"] [data-proj="indigo"] { --proj: #1663d9; --proj-soft: #dce9fa; }
+[data-theme="azul"] [data-proj="teal"] { --proj: #0e7a6d; --proj-soft: #e0f2ee; }
+[data-theme="azul"] [data-proj="ambar"] { --proj: #96690a; --proj-soft: #f7ecd3; }
+[data-theme="azul"] [data-proj="ciruela"] { --proj: #8a2f68; --proj-soft: #f6e0ee; }
+[data-theme="azul"] [data-proj="oliva"] { --proj: #4d7c0f; --proj-soft: #e6efd2; }
+[data-theme="azul"] [data-proj="terracota"] { --proj: #b04a21; --proj-soft: #f7e0d2; }
+[data-theme="morado"] [data-proj="indigo"] { --proj: #8ea2ff; --proj-soft: #232a4d; }
+[data-theme="morado"] [data-proj="teal"] { --proj: #5ec8b8; --proj-soft: #14332d; }
+[data-theme="morado"] [data-proj="ambar"] { --proj: #eec27a; --proj-soft: #2b2113; }
+[data-theme="morado"] [data-proj="ciruela"] { --proj: #e08fc0; --proj-soft: #33182a; }
+[data-theme="morado"] [data-proj="oliva"] { --proj: #a8cc6e; --proj-soft: #243014; }
+[data-theme="morado"] [data-proj="terracota"] { --proj: #eda07c; --proj-soft: #33200f; }
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  textarea, input, select {
+    font: inherit;
+  }
+  h1, h2, h3 {
+    font-optical-sizing: auto;
+  }
+}
+
+/* Panel de trabajo: se desplaza con la rueda o el tacto, pero SIN
+   barra de desplazamiento visible, como los menús laterales actuales. */
+.panel-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.panel-scroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
